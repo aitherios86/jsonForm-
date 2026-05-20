@@ -1,0 +1,98 @@
+// Sass vars 
+$mainCard: #f0f2f5;
+$undrCard: #fff;
+$bgOutput: #f8f9fa;
+$btnClr: #001bff;
+$btnHover: #0056b3;
+$drkGry: #333;
+$fontFam: 'Segoe UI', sans-serif;
+$formClr: #ccc;
+
+// Reset
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+// Body Parent 
+body {
+  background-color: $mainCard;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: $fontFam;
+}
+
+// 🌟 Card Component Tree 🌟
+#card {
+  background: $undrCard;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px 
+    rgba(51, 51, 51, 0.15); // Softened
+  width: 300px;
+  text-align: center;
+
+  h2 {
+    margin-bottom: 16px;
+    font-size: 20px;
+    color: $drkGry;
+  }    
+
+  // Nested inside #card
+  #jsonForm {
+    display: flex;
+    flex-direction: column; // Added to stack input & button
+    gap: 10px;
+
+    input {
+      padding: 10px;
+      border: 1px solid $formClr;
+      border-radius: 4px;
+      font-family: $fontFam;
+      font-size: 14px;
+      outline: none;
+      width: 100%;
+
+      &:focus {
+        border-color: $btnClr;
+      }
+    }
+  }
+
+  // Nested inside #card (Pulled out of input/form)
+  button {
+    background: $btnClr;
+    color: $undrCard;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-family: $fontFam;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+    margin-top: 4px;
+
+    &:hover {
+      background: $btnHover;
+    }
+  }
+
+  // Nested inside #card (Pulled out of button!)
+  #jsonOutput {
+    margin-top: 16px;
+    text-align: left;
+    font-family: monospace;
+    font-size: 13px;
+    color: $drkGry;
+    background: $bgOutput;
+    padding: 12px;
+    border-radius: 4px;
+    border: 1px solid #eaeaea;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+}

@@ -1,0 +1,60 @@
+/**
+ * 📝 STUDY NOTES: RELEARNING SASS (SCSS) CORE MECHANICS
+ * 
+ * Target Architecture: Variables, Nesting, and Parent Selectors
+ * These features streamline writing scalable, modular styles.
+ */
+
+// ============================================================================
+// 1. SASS VARIABLES ($)
+// ============================================================================
+// - Syntax: Always starts with a dollar sign (e.g., $primary: #007bff;)
+// - Behavior: Stores reusable design tokens (colors, fonts, sizing units)
+//             at the very top of your project.
+// - Core Benefit: Creates a single source of truth. If a client requests a
+//                 brand-wide color shift, you update one variable instead of 
+//                 hunting down selectors across a massive stylesheet.
+
+// ============================================================================
+// 2. SELECTOR NESTING (VISUAL HIERARCHY)
+// ============================================================================
+// - Behavior: Allows you to write CSS rules inside other CSS rules.
+// - Architecture: Mirrors the exact wrapper layout of your HTML document.
+// 
+//   [TRADITIONAL CSS LOOK]                  [MODERN SASS NESTING LOOK]
+//   #card { background: #fff; }             #card {
+//   #card h2 { color: #333; }                 background: #fff;
+//   #card #jsonForm { display: flex; }        h2 { color: #333; }
+//                                             #jsonForm { display: flex; }
+//                                           }
+// - Core Benefit: Drastically reduces repetitive typing and keeps individual
+//                 component styles neatly self-contained.
+
+// ============================================================================
+// 3. THE AMPERSAND PARENT SELECTOR (&)
+// ============================================================================
+// - Behavior: A dynamic shortcut character that copies and represents the 
+//             exact selector name of the parent block it sits inside.
+// - Common Use: Attaching pseudo-classes and states like :hover, :focus, 
+//               or modifer classes.
+// - Architecture:
+//   button {
+//     background: blue;
+//     &:hover {
+//       background: darkblue; /* Automatically compiles to button:hover */
+//     }
+//   }
+// - Core Benefit: Keeps element behaviors grouped together inside a single block.
+
+// ============================================================================
+// 🛠️ PIPELINE VERIFICATION REMINDER
+// ============================================================================
+// Your shortcut watcher script configuration inside package.json:
+// "watch-sass": "nodemon -e scss -x \"sass style.scss style.css\""
+//
+// - Flag '-e scss' instructs nodemon to look exclusively for .scss extensions.
+// - Flag '-x' executes the literal compilation task inside the quotes.
+
+
+
+

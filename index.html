@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="card">
+        <h2>JSON Form Generator</h2>
+            <form id="jsonForm">
+                <input 
+                   type="text" 
+                   id="username" 
+                   required placeholder="Type username..." 
+                   >
+                <button type="submit">
+                    Generate
+                </button>   
+            </form>
+            <!--Display JSON Here-->
+            <pre id="jsonOutput"></pre>
+        </div>
+        <script type="module" src="app.js"></script>
+</body>
+</html>
