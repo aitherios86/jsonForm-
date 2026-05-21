@@ -8,12 +8,12 @@ form.addEventListener('submit', (e)=>{
     e.preventDefault();
 
     // Grab text field value
-    document.querySelector('username').value;
+   const inputVal= document.querySelector('#username').value;
 
     //package it into a SJON object box 
     const userData = {
         username: inputVal,
-        generateAt: new Date().toLocaleDateString();
+        generateAt: new Date().toLocaleDateString()
     };
 
     //convert to string and show on screen 
